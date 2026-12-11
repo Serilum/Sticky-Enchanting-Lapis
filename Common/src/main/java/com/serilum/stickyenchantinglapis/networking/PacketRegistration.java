@@ -1,6 +1,6 @@
 package com.serilum.stickyenchantinglapis.networking;
 
-import com.natamus.collective.implementations.networking.api.Network;
+import com.serilum.collective.implementations.networking.api.Network;
 import com.serilum.stickyenchantinglapis.networking.packets.ToClientReceiveLapisCountPacket;
 
 public class PacketRegistration {

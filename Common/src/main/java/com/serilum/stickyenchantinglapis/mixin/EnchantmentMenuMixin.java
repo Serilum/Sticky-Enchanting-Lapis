@@ -1,6 +1,6 @@
 package com.serilum.stickyenchantinglapis.mixin;
 
-import com.natamus.collective.implementations.networking.api.Dispatcher;
+import com.serilum.collective.implementations.networking.api.Dispatcher;
 import com.serilum.stickyenchantinglapis.data.Variables;
 import com.serilum.stickyenchantinglapis.networking.packets.ToClientReceiveLapisCountPacket;
 import com.serilum.stickyenchantinglapis.util.Util;
