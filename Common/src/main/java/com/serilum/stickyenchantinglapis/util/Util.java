@@ -4,7 +4,11 @@ import com.serilum.stickyenchantinglapis.data.Variables;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.component.DataComponentMap;
 import net.minecraft.core.component.DataComponents;
+import net.minecraft.world.entity.item.ItemEntity;
 import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.inventory.EnchantmentMenu;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.Items;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.EnchantingTableBlock;
 import net.minecraft.world.level.block.entity.BlockEntity;
@@ -67,5 +71,30 @@ public class Util {
 		}
 
 		return 0;
+	}
+
+	public static void dropLapis(Level level, EnchantingTableBlockEntity enchantingTableBlockEntity) {
+		int lapisCount = getLapisCount(level, enchantingTableBlockEntity);
+		if (lapisCount <= 0) {
+			return;
+		}
+
+		BlockPos blockPos = enchantingTableBlockEntity.getBlockPos();
+		emptyOpenLapisSlots(level, blockPos);
+
+		ItemStack lapisStack = new ItemStack(Items.LAPIS_LAZULI, lapisCount);
+		level.addFreshEntity(new ItemEntity(level, blockPos.getX() + 0.5, blockPos.getY() + 0.5, blockPos.getZ() + 0.5, lapisStack));
+	}
+
+	public static void emptyOpenLapisSlots(Level level, BlockPos blockPos) {
+		for (Player player : level.players()) {
+			if (!(player.containerMenu instanceof EnchantmentMenu)) {
+				continue;
+			}
+
+			if (blockPos.equals(Variables.lastEnchantingTableInteraction.get(player.getUUID()))) {
+				player.containerMenu.getSlot(1).set(ItemStack.EMPTY);
+			}
+		}
 	}
 }
