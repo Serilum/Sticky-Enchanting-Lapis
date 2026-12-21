@@ -6,7 +6,7 @@ iconFile="icon.png"
 
 [[mods]]
 modId="stickyenchantinglapis"
-version="1.6"
+version="1.7"
 displayName="Sticky Enchanting Lapis"
 displayURL="https://serilum.com/mod/sticky-enchanting-lapis"
 authors="Serilum"
@@ -22,7 +22,7 @@ If you would like to contribute too, check out https://serilum.com/donate Apprec
 [[dependencies.stickyenchantinglapis]]
     modId="collective"
     type="required"
-    versionRange="[9.2,)"
+    versionRange="[9.6,)"
     ordering="NONE"
     side="BOTH"
 
